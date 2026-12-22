@@ -1,0 +1,223 @@
+// PostgreSQL руу шилжихдээ: provider-ийг "postgresql" болгож,
+// src/lib/db.ts доторх adapter-ийг солино. Дэлгэрэнгүйг README-ээс үзнэ үү.
+// Төлөвүүдийг enum биш String-ээр хадгалж, зөвшөөрөгдөх утгыг src/lib/constants.ts + Zod-оор шалгадаг.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id           String         @id @default(cuid())
+  name         String
+  email        String         @unique
+  phone        String?
+  passwordHash String
+  role         String         @default("CUSTOMER") // CUSTOMER | ADMIN
+  createdAt    DateTime       @default(now())
+  orders       Order[]
+  reviews      Review[]
+  wishlist     WishlistItem[]
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String    @default("")
+  image       String?
+  sortOrder   Int       @default(0)
+  products    Product[]
+}
+
+model Product {
+  id          String         @id @default(cuid())
+  name        String
+  slug        String         @unique
+  description String
+  material    String         @default("")
+  /// Жижиг үсгээр хадгалсан хайлтын текст (SQLite кирилл том/жижиг үсгийг ялгадаг тул)
+  searchText  String         @default("")
+  /// Бүх үнэ бүхэл төгрөгөөр
+  price       Int
+  salePrice   Int?
+  /// Шүүлт, эрэмбэлэлтэд ашиглах бодит үнэ = salePrice ?? price
+  finalPrice  Int
+  isActive    Boolean        @default(true)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  categoryId  String
+  category    Category       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  images      ProductImage[]
+  variants    Variant[]
+  reviews     Review[]
+  wishlist    WishlistItem[]
+  orderItems  OrderItem[]
+
+  @@index([categoryId])
+  @@index([isActive, createdAt])
+  @@index([finalPrice])
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  alt       String  @default("")
+  /// Хоосон бол бүх өнгөнд хамаарна
+  colorName String?
+  sortOrder Int     @default(0)
+
+  @@index([productId])
+}
+
+model Variant {
+  id         String      @id @default(cuid())
+  productId  String
+  product    Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  size       String
+  colorName  String
+  colorHex   String
+  /// Ашиглахгүй: бараа захиалгаар ирдэг тул үргэлж захиалж болно
+  stock      Int         @default(0)
+  sortOrder  Int         @default(0)
+  orderItems OrderItem[]
+
+  @@unique([productId, size, colorName])
+  @@index([stock])
+}
+
+model Coupon {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  type        String // PERCENT | FIXED
+  value       Int
+  minSubtotal Int       @default(0)
+  maxUses     Int?
+  usedCount   Int       @default(0)
+  expiresAt   DateTime?
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+}
+
+model Order {
+  id             String       @id @default(cuid())
+  number         String       @unique
+  /// Бүртгэлгүй хэрэглэгч захиалгаа харах нууц түлхүүр
+  accessToken    String       @unique
+  /// Нэг захиалга хоёр удаа үүсэхээс хамгаална
+  idempotencyKey String       @unique
+  userId         String?
+  user           User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  customerName   String
+  phone          String
+  email          String?
+  city           String       @default("")
+  district       String       @default("")
+  address        String       @default("")
+  note           String       @default("")
+  deliveryMethod String
+  deliveryFee    Int
+  subtotal       Int
+  discount       Int          @default(0)
+  total          Int
+  couponCode     String?
+  paymentMethod  String // QPAY | BANK_TRANSFER
+  paymentStatus  String       @default("UNPAID") // UNPAID | PAID | TEST_PAID | REFUNDED
+  status         String       @default("PENDING")
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  items          OrderItem[]
+  events         OrderEvent[]
+  payment        Payment?
+
+  @@index([userId])
+  @@index([status, createdAt])
+  @@index([createdAt])
+}
+
+model OrderItem {
+  id          String   @id @default(cuid())
+  orderId     String
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   String?
+  product     Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  variantId   String?
+  variant     Variant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  // Захиалах үеийн хуулбар: бараа дараа нь өөрчлөгдсөн ч захиалга хэвээр үлдэнэ
+  productName String
+  image       String?
+  size        String
+  colorName   String
+  unitPrice   Int
+  quantity    Int
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+model OrderEvent {
+  id        String   @id @default(cuid())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status    String
+  createdAt DateTime @default(now())
+
+  @@index([orderId])
+}
+
+model Payment {
+  id        String    @id @default(cuid())
+  orderId   String    @unique
+  order     Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  provider  String // QPAY
+  isTest    Boolean
+  invoiceId String    @unique
+  qrText    String
+  /// Банкны апп-ын deeplink-үүд (JSON)
+  links     String    @default("[]")
+  amount    Int
+  paidAt    DateTime?
+  createdAt DateTime  @default(now())
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  authorName String
+  rating     Int
+  comment    String
+  /// true = seed-ээс орсон зохиомол сэтгэгдэл, дэлгэц дээр "Жишээ" гэж тэмдэглэнэ
+  isSample   Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  @@unique([productId, userId])
+  @@index([productId])
+}
+
+model WishlistItem {
+  userId    String
+  productId String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, productId])
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  contact   String
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}

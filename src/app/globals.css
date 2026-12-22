@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-head), var(--font-body), sans-serif;
+
+  --color-ink: #0c0d10;
+  --color-coal: #1a1c21;
+  --color-paper: #ffffff;
+  --color-mist: #f0f1f4;
+  --color-line: #d9dbe1;
+  --color-mute: #5a5e68;
+  --color-fog: #a9adb8;
+  --color-blue: #2340ff;
+  --color-blue-deep: #152bd0;
+  --color-blue-tint: #e9ecff;
+  --color-danger: #c4201d;
+  --color-ok: #14713d;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Хулганатай төхөөрөмж: hover-оор гарч ирдэг зүйлс утсан дээр байнга харагдана */
+@custom-variant can-hover (@media (hover: hover) and (pointer: fine));
+
+@layer base {
+  html { scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  ::selection { background: var(--color-blue); color: #fff; }
+  button, [role="button"], summary, select, label[for] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-blue); outline-offset: 3px; }
+  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: #fff; }
+  h1, h2, h3 { text-wrap: balance; }
+  dialog { margin: auto; }
+}
+
+@layer components {
+  /* Хулгана дагасан гэрэл. Байрлалыг PointerGlow өгнө */
+  .spot::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.35s; background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%), rgb(72 99 255 / 0.34), transparent 70%); mix-blend-mode: screen; }
+  @media (hover: hover) and (pointer: fine) { .spot:hover::after { opacity: 1; } }
+
+  .wrap { @apply mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-10; }
+
+  .display, .h-page, .h-section, .prose-mn h2 { @apply font-display font-bold uppercase leading-[1.08] tracking-[-0.01em]; }
+  .h-page { @apply text-5xl sm:text-6xl; }
+  .h-section { @apply text-4xl sm:text-5xl; }
+
+  .btn, .btn-primary, .btn-dark, .btn-outline, .btn-light, .btn-danger { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-base font-semibold transition-[background-color,color,border-color,transform] duration-200 active:scale-[0.97] disabled:active:scale-100 aria-disabled:pointer-events-none; }
+  .btn-primary { @apply bg-blue text-white hover:bg-blue-deep disabled:bg-line disabled:text-mute; }
+  .btn-dark { @apply bg-ink text-white hover:bg-blue disabled:bg-line disabled:text-mute; }
+  .btn-outline { @apply border border-ink hover:bg-ink hover:text-white disabled:border-line disabled:text-mute disabled:hover:bg-transparent; }
+  .btn-light { @apply border border-white/50 text-white hover:border-white hover:bg-white hover:text-ink; }
+  .btn-sm { @apply min-h-10 px-4 py-1.5 text-sm; }
+  .btn-danger { @apply border border-danger text-danger hover:bg-danger hover:text-white; }
+  .icon-btn { @apply inline-grid size-11 shrink-0 place-items-center rounded-full transition-colors duration-200; }
+
+  .link { @apply underline decoration-1 underline-offset-4 transition-colors hover:text-blue hover:decoration-2; }
+
+  .input { @apply block min-h-12 w-full rounded-lg border border-[#8d919c] bg-white px-3.5 py-2.5 text-base text-ink transition-colors placeholder:text-mute hover:border-ink focus:border-blue focus:outline-2 focus:outline-offset-0 focus:outline-blue aria-invalid:border-danger; }
+  .label { @apply mb-1.5 block text-sm font-semibold; }
+
+  .chip { @apply inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[#8d919c] px-4 text-sm font-medium transition-colors duration-200 hover:border-ink hover:bg-mist; }
+  .chip-on { @apply border-ink bg-ink text-white hover:bg-ink; }
+
+  .panel { @apply rounded-xl border border-line bg-white p-5 sm:p-6; }
+
+  .prose-mn { @apply max-w-[68ch] text-lg leading-relaxed; }
+  .prose-mn h2 { @apply mb-3 mt-10 text-3xl; }
+  .prose-mn p { @apply mb-4; }
+  .prose-mn ul { @apply mb-4 list-disc space-y-1.5 pl-5; }
+
+  .table { @apply w-full border-collapse text-left text-sm; }
+  .table th { @apply whitespace-nowrap border-b border-line px-4 py-3 font-semibold text-mute; }
+  .table td { @apply border-b border-line px-4 py-3 align-middle; }
+  .table tbody tr { @apply transition-colors hover:bg-mist/70; }
+}
+
+.skeleton { background: linear-gradient(100deg, #e9eaee 40%, #f5f5f8 50%, #e9eaee 60%) 0 0 / 220% 100%; animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { to { background-position: -220% 0; } }
+@keyframes nav-progress { from { transform: scaleX(0); } to { transform: scaleX(0.9); } }
+.nav-progress { transform-origin: 0 50%; animation: nav-progress 6s cubic-bezier(0.1, 0.8, 0.2, 1) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Админ тоймын графикууд нээгдэхдээ зурагдана */
+.dash-fade { animation: dash-fade 0.9s both; }
+.dash-bar { transform-origin: 0 50%; animation: dash-bar 0.8s var(--ease-out-soft) both; }
+.dash-ring { animation: dash-ring 1.2s var(--ease-out-soft) both; }
+@keyframes dash-fade { from { opacity: 0; } }
+@keyframes dash-bar { from { transform: scaleX(0); } }
+@keyframes dash-ring { from { stroke-dasharray: 0 500; } }
