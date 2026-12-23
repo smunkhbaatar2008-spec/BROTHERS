@@ -33,7 +33,7 @@ export function BackButton({ root }: { root: "/" | "/admin" }) {
         e.preventDefault();
         router.back();
       }}
-      className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white py-1.5 pl-3 pr-4 font-semibold text-ink transition-colors hover:border-ink"
+      className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-paper py-1.5 pl-3 pr-4 font-semibold text-ink transition-colors hover:border-ink"
     >
       <ArrowIcon className="size-5 rotate-180 transition-transform duration-300 group-hover:-translate-x-1" /> Буцах
     </Link>

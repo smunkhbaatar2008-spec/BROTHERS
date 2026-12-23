@@ -8,6 +8,7 @@ import { useCartCount } from "@/components/cart/store";
 import { BagIcon, ChevronIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon, UserIcon } from "@/components/ui/icons";
 import { SearchBox } from "@/components/layout/search-box";
 import { LinksMark } from "@/components/ui/logo";
+import { ThemeToggle } from "./theme-toggle";
 
 type Props = { signedIn: boolean; isAdmin: boolean; categories: { name: string; slug: string }[] };
 
@@ -54,7 +55,7 @@ export function Header({ signedIn, isAdmin, categories }: Props) {
   }, [panel]);
 
   return (
-    <header ref={header} className="on-dark sticky top-0 z-50 bg-ink text-white">
+    <header ref={header} className="on-dark sticky top-0 z-50 bg-night text-white">
       <div className="wrap flex h-16 items-center gap-1 lg:h-[72px] lg:gap-6">
         <button type="button" onClick={() => toggle("menu")} aria-expanded={panel === "menu"} aria-controls="mobile-menu" aria-label={panel === "menu" ? "Цэс хаах" : "Цэс нээх"} className="icon-btn -ml-2.5 hover:bg-white/15 xl:hidden">
           {panel === "menu" ? <CloseIcon className="size-6" /> : <MenuIcon className="size-6" />}
@@ -78,6 +79,7 @@ export function Header({ signedIn, isAdmin, categories }: Props) {
           {isAdmin && (
             <Link href="/admin" className="btn-light btn-sm mr-1 hidden sm:inline-flex">Админ</Link>
           )}
+          <ThemeToggle className="max-sm:hidden" />
           <button type="button" onClick={() => toggle("search")} aria-expanded={panel === "search"} aria-controls="search-panel" aria-label="Хайх" className="icon-btn hover:bg-white/15">
             <SearchIcon className="size-6" />
           </button>
@@ -93,7 +95,7 @@ export function Header({ signedIn, isAdmin, categories }: Props) {
 
       <AnimatePresence initial={false}>
         {panel && (
-          <motion.div key={panel + pathname} id={{ menu: "mobile-menu", search: "search-panel", all: "all-categories" }[panel]} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }} className={`absolute inset-x-0 top-full border-t border-white/15 bg-ink pb-6 pt-5 shadow-2xl ${panel === "menu" ? "max-h-[calc(100dvh-4rem)] overflow-y-auto" : ""}`}>
+          <motion.div key={panel + pathname} id={{ menu: "mobile-menu", search: "search-panel", all: "all-categories" }[panel]} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }} className={`absolute inset-x-0 top-full border-t border-white/15 bg-night pb-6 pt-5 shadow-2xl ${panel === "menu" ? "max-h-[calc(100dvh-4rem)] overflow-y-auto" : ""}`}>
             <div className="wrap">
               {panel === "search" ? (
                 <div className="mx-auto max-w-3xl"><SearchBox onDone={close} autoFocus /></div>
@@ -121,6 +123,10 @@ export function Header({ signedIn, isAdmin, categories }: Props) {
                       </li>
                     ))}
                   </ul>
+                  <div className="mt-4 flex items-center gap-3 border-t border-white/15 pt-4 sm:hidden">
+                    <ThemeToggle className="border border-white/25" />
+                    <span className="font-medium">Цайвар / бараан горим</span>
+                  </div>
                 </nav>
               )}
             </div>

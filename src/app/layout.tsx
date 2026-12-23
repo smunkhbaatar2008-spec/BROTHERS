@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Commissioner, Oswald } from "next/font/google";
 import { SHOP } from "@/config/shop";
 import { Providers } from "@/components/layout/providers";
+import { THEME_SCRIPT } from "@/components/layout/theme-toggle";
 import "./globals.css";
 
 // Энэ хоёр фонтын Ө, Ү (cyrillic-ext), ₮ (latin-ext) glyph бүрэн эсэхийг шалгасан.
@@ -20,7 +21,11 @@ export const viewport: Viewport = { themeColor: "#0c0d10", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="mn" className={`${body.variable} ${head.variable}`}>
+    // suppressHydrationWarning: THEME_SCRIPT нь hydration-аас өмнө "dark" ангийг нэмдэг
+    <html lang="mn" className={`${body.variable} ${head.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>

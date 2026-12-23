@@ -10,10 +10,25 @@ const REACH = 170;
 function setup(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
-  const { base = "255,255,255", near = "255,255,255", alpha = "0.16", max = "0.85" } = canvas.dataset;
-  const rest = Number(alpha);
-  const brightest = Number(max);
+  // data-theme: өнгөө CSS хувьсагчаас (--dot-*) авч, light/dark солигдоход шинэчилнэ
+  let { base = "255,255,255", near = "255,255,255" } = canvas.dataset;
+  let rest = Number(canvas.dataset.alpha ?? 0.16);
+  let brightest = Number(canvas.dataset.max ?? 0.85);
+  const read = () => {
+    const css = getComputedStyle(canvas);
+    const v = (n: string) => css.getPropertyValue(n).trim();
+    base = v("--dot-base") || base;
+    near = v("--dot-near") || near;
+    rest = Number(v("--dot-alpha")) || rest;
+    brightest = Number(v("--dot-max")) || brightest;
+  };
+  const watch = new MutationObserver(read);
+  if (canvas.dataset.theme !== undefined) {
+    read();
+    watch.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  }
   return {
+    dispose: () => watch.disconnect(),
     draw(f: Frame) {
       ctx.setTransform(f.dpr, 0, 0, f.dpr, 0, 0);
       ctx.clearRect(0, 0, f.width, f.height);
@@ -55,7 +70,7 @@ type Props = { tone?: "light" | "blue" | "paper"; className?: string };
 const TONES = {
   light: { "data-base": "255,255,255", "data-near": "122,143,255", "data-alpha": "0.17", "data-max": "0.7" },
   blue: { "data-base": "255,255,255", "data-near": "255,255,255", "data-alpha": "0.3", "data-max": "0.85" },
-  paper: { "data-base": "12,13,16", "data-near": "35,64,255", "data-alpha": "0.1", "data-max": "0.38" },
+  paper: { "data-theme": "" },
 };
 
 export function DotField({ tone = "light", className = "absolute inset-0" }: Props) {

@@ -27,7 +27,7 @@ export function CouponBox({ quote, loading }: { quote: Quote; loading: boolean }
     return (
       <div className="flex items-center justify-between gap-3 rounded-lg bg-blue-tint py-1 pl-4 pr-1">
         <p role="status"><span className="font-semibold">{coupon}</span>: {result.message}</p>
-        <button type="button" onClick={() => setCoupon("")} aria-label={`${coupon} купоныг хасах`} className="icon-btn hover:bg-white"><CloseIcon className="size-4" /></button>
+        <button type="button" onClick={() => setCoupon("")} aria-label={`${coupon} купоныг хасах`} className="icon-btn hover:bg-paper"><CloseIcon className="size-4" /></button>
       </div>
     );
   return (

@@ -16,7 +16,7 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
-const checkChip = "chip cursor-pointer has-checked:border-ink has-checked:bg-ink has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-blue";
+const checkChip = "chip cursor-pointer has-checked:border-ink has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-blue";
 
 /** Шүүлтүүр бүр URL-д хадгалагдана: хуваалцах, буцах товч ажиллана */
 export function Filters({ query, options }: { query: ProductQuery; options: FilterOptions }) {

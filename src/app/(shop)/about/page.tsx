@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Бидний тухай", descriptio
 export default function AboutPage() {
   return (
     <>
-      <div className="on-dark bg-ink text-white">
+      <div className="on-dark bg-night text-white">
         <div className="wrap grid items-center lg:grid-cols-2">
           <h1 className="display py-12 text-6xl sm:text-8xl lg:py-24">Бидний тухай</h1>
           <div className="relative h-64 lg:h-96"><Image src="/images/hero-links.webp" alt="Сүлжилдсэн хоёр холбоос" fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain" /></div>

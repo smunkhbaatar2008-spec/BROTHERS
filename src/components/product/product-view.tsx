@@ -49,7 +49,7 @@ function Gallery({ images, frame }: { images: Props["images"]; frame: React.RefO
             <Image src={main.url} alt={main.alt} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-300 ease-out motion-reduce:transform-none!" style={{ transformOrigin: origin ?? "50% 50%", transform: origin ? "scale(1.9)" : "none" }} />
           </motion.span>
         </button>
-        <span className="pointer-events-none absolute bottom-3 right-3 grid size-11 place-items-center rounded-full bg-white shadow-sm"><ZoomIcon /></span>
+        <span className="pointer-events-none absolute bottom-3 right-3 grid size-11 place-items-center rounded-full bg-paper shadow-sm"><ZoomIcon /></span>
       </div>
       {images.length > 1 && (
         <ul className="flex gap-2.5 lg:w-20 lg:flex-col">
@@ -62,14 +62,14 @@ function Gallery({ images, frame }: { images: Props["images"]; frame: React.RefO
           ))}
         </ul>
       )}
-      <dialog ref={dialog} aria-label="Томруулсан зураг" onClick={(e) => e.target === e.currentTarget && dialog.current?.close()} className="h-dvh max-h-none w-screen max-w-none bg-white backdrop:bg-ink/80">
+      <dialog ref={dialog} aria-label="Томруулсан зураг" onClick={(e) => e.target === e.currentTarget && dialog.current?.close()} className="h-dvh max-h-none w-screen max-w-none bg-paper backdrop:bg-night/80">
         <div className="h-full overflow-auto">
           <button type="button" onClick={() => setBig((z) => !z)} aria-label={big ? "Багасгах" : "Улам томруулах"} className={`relative mx-auto block ${big ? "aspect-[4/5] w-[200vw] max-w-none cursor-zoom-out lg:w-[130vw]" : "h-full w-full cursor-zoom-in"}`}>
             {/* Бүтэн чанараар нь ойроос харуулна */}
             <Image src={main.url} alt={main.alt} fill sizes="200vw" className="object-contain" />
           </button>
         </div>
-        <button type="button" onClick={() => dialog.current?.close()} aria-label="Хаах" className="icon-btn fixed right-4 top-4 bg-ink text-white hover:bg-blue"><CloseIcon /></button>
+        <button type="button" onClick={() => dialog.current?.close()} aria-label="Хаах" className="icon-btn fixed right-4 top-4 bg-night text-white hover:bg-blue"><CloseIcon /></button>
       </dialog>
     </div>
   );
@@ -108,7 +108,7 @@ export function ProductView({ product, images, variants, wished, header, childre
           <div className="flex flex-wrap gap-2">
             {colors.map(([name, hex]) => (
               <button key={name} type="button" onClick={() => setColor(name)} aria-pressed={name === color} aria-label={name} title={name} className="group grid size-11 place-items-center rounded-full">
-                <span className={`size-9 rounded-full border border-black/30 outline-2 outline-offset-2 transition-[outline-color] ${name === color ? "outline-ink" : "outline-transparent group-hover:outline-[#8d919c]"}`} style={{ backgroundColor: hex }} />
+                <span className={`size-9 rounded-full border border-black/30 dark:border-white/45 outline-2 outline-offset-2 transition-[outline-color] ${name === color ? "outline-ink" : "outline-transparent group-hover:outline-[#8d919c]"}`} style={{ backgroundColor: hex }} />
               </button>
             ))}
           </div>
@@ -125,13 +125,13 @@ export function ProductView({ product, images, variants, wished, header, childre
         </fieldset>
 
         <div className="mt-6 flex flex-wrap gap-3">
-          <div className="flex h-12 items-center rounded-full border border-[#8d919c]" role="group" aria-label="Тоо ширхэг">
+          <div className="flex h-12 items-center rounded-full border border-field" role="group" aria-label="Тоо ширхэг">
             <button type="button" onClick={() => setQuantity(quantity - 1)} disabled={quantity <= 1} aria-label="Хасах" className="icon-btn hover:bg-mist disabled:text-fog"><MinusIcon /></button>
             <output className="w-7 text-center font-semibold tabular-nums">{quantity}</output>
             <button type="button" onClick={() => setQuantity(quantity + 1)} disabled={quantity >= MAX_QTY} aria-label="Нэмэх" className="icon-btn hover:bg-mist disabled:text-fog"><PlusIcon /></button>
           </div>
           <button type="button" onClick={onAdd} className="btn-primary min-w-32 flex-1"><BagIcon /> Сагслах</button>
-          <WishButton productId={product.id} name={product.name} initial={wished} className="!size-12 border border-[#8d919c] shadow-none" />
+          <WishButton productId={product.id} name={product.name} initial={wished} className="!size-12 border border-field shadow-none" />
         </div>
         <LeadNotice className="mt-5" />
         <p className="mt-4 text-sm text-mute"><Link href="/shipping" className="link">Хүргэлт ба буцаалтын нөхцөл</Link></p>

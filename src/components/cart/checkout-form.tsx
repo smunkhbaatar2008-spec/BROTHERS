@@ -25,7 +25,7 @@ function uuid() {
   return [h.slice(0, 8), h.slice(8, 12), h.slice(12, 16), h.slice(16, 20), h.slice(20)].join("-");
 }
 
-const option = "flex cursor-pointer items-start gap-3 rounded-lg border border-[#8d919c] p-4 transition-colors hover:border-ink hover:bg-mist has-checked:border-blue has-checked:bg-blue-tint has-checked:ring-1 has-checked:ring-blue has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue";
+const option = "flex cursor-pointer items-start gap-3 rounded-lg border border-field p-4 transition-colors hover:border-ink hover:bg-mist has-checked:border-blue has-checked:bg-blue-tint has-checked:ring-1 has-checked:ring-blue has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue";
 
 export function CheckoutForm({ defaults, qpayTest, guest }: { defaults: { name: string; phone: string; email: string }; qpayTest: boolean; guest: boolean }) {
   const [delivery, setDelivery] = useState<DeliveryMethod>("UB");

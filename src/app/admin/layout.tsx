@@ -15,7 +15,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   await requireAdmin();
   const [newOrders, unread] = await Promise.all([db.order.count({ where: { status: "PENDING" } }), db.contactMessage.count({ where: { isRead: false } })]);
   return (
-    <div className="min-h-dvh bg-[#f6f7f9] lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
+    <div className="theme-light min-h-dvh bg-[#f6f7f9] text-ink lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
       <PointerGlow />
       <aside className="on-dark relative bg-ink text-white lg:sticky lg:top-0 lg:h-dvh">
         <DotField />

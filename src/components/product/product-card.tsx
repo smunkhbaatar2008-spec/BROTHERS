@@ -83,14 +83,14 @@ export function ProductCard({ product: p, wished, priority, dark }: { product: P
         <div className="absolute inset-x-2 bottom-2 sm:inset-x-3 sm:bottom-3">
           <AnimatePresence mode="wait" initial={false}>
             {picking ? (
-              <motion.div key="sizes" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 16 }} transition={{ duration: 0.2 }} role="group" aria-label={`${p.name}: размер сонгох`} onKeyDown={(e) => e.key === "Escape" && setPicking(false)} className="rounded-xl bg-white p-2.5 text-ink shadow-lg">
+              <motion.div key="sizes" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 16 }} transition={{ duration: 0.2 }} role="group" aria-label={`${p.name}: размер сонгох`} onKeyDown={(e) => e.key === "Escape" && setPicking(false)} className="rounded-xl bg-paper p-2.5 text-ink shadow-lg">
                 <div className="flex items-center justify-between pl-1">
                   <p className="text-sm font-semibold">Размер</p>
                   <button type="button" onClick={() => setPicking(false)} aria-label="Хаах" className="icon-btn -mr-1 -mt-1 !size-9 hover:bg-mist"><CloseIcon className="size-4" /></button>
                 </div>
                 <div className="grid grid-cols-[repeat(auto-fit,minmax(2.75rem,1fr))] gap-1.5">
                   {color.sizes.map((s, i) => (
-                    <button key={s.variantId} type="button" autoFocus={i === 0} onClick={() => addSize(s.variantId, s.size)} aria-label={`${s.size} размер сагслах`} className="min-h-11 whitespace-nowrap rounded-lg border border-[#8d919c] px-1 text-sm font-semibold transition-colors hover:border-blue hover:bg-blue hover:text-white">
+                    <button key={s.variantId} type="button" autoFocus={i === 0} onClick={() => addSize(s.variantId, s.size)} aria-label={`${s.size} размер сагслах`} className="min-h-11 whitespace-nowrap rounded-lg border border-field px-1 text-sm font-semibold transition-colors hover:border-blue hover:bg-blue hover:text-white">
                       {s.size}
                     </button>
                   ))}
@@ -104,7 +104,7 @@ export function ProductCard({ product: p, wished, priority, dark }: { product: P
                 initial={false}
                 whileTap={{ scale: 0.96 }}
                 aria-label={`${p.name}: сагслах`}
-                className="btn ml-auto flex h-11 min-w-11 !min-h-11 w-fit bg-ink !px-3 sm:w-full text-white transition-[opacity,translate,background-color] duration-300 hover:bg-blue can-hover:translate-y-3 can-hover:opacity-0 can-hover:group-focus-within:translate-y-0 can-hover:group-focus-within:opacity-100 can-hover:group-hover:translate-y-0 can-hover:group-hover:opacity-100"
+                className="btn ml-auto flex h-11 min-w-11 !min-h-11 w-fit bg-ink !px-3 sm:w-full text-paper hover:text-white transition-[opacity,translate,background-color] duration-300 hover:bg-blue can-hover:translate-y-3 can-hover:opacity-0 can-hover:group-focus-within:translate-y-0 can-hover:group-focus-within:opacity-100 can-hover:group-hover:translate-y-0 can-hover:group-hover:opacity-100"
               >
                 <BagIcon /><span className="max-sm:sr-only">Сагслах</span>
               </motion.button>
@@ -122,7 +122,7 @@ export function ProductCard({ product: p, wished, priority, dark }: { product: P
           <div className="-ml-2 flex" role="group" aria-label="Өнгө">
             {p.colors.map((c, i) => (
               <button key={c.name} type="button" onClick={() => { setColorIndex(i); setPicking(false); }} aria-label={c.name} aria-pressed={i === colorIndex} title={c.name} className="grid size-9 place-items-center rounded-full">
-                <span className={`size-5 rounded-full border transition-transform hover:scale-110 ${dark ? "border-white/70" : "border-black/30"} ${i === colorIndex ? `outline-2 outline-offset-2 ${dark ? "outline-white" : "outline-ink"}` : ""}`} style={{ backgroundColor: c.hex }} />
+                <span className={`size-5 rounded-full border transition-transform hover:scale-110 ${dark ? "border-white/70" : "border-black/30 dark:border-white/45"} ${i === colorIndex ? `outline-2 outline-offset-2 ${dark ? "outline-white" : "outline-ink"}` : ""}`} style={{ backgroundColor: c.hex }} />
               </button>
             ))}
           </div>

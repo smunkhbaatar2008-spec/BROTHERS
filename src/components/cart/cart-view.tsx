@@ -70,7 +70,7 @@ export function CartView() {
                       <button type="button" onClick={() => remove([l.variantId])} aria-label={`${l.name}, ${l.size}: сагснаас устгах`} className="icon-btn -mr-2 -mt-2 text-mute hover:bg-[#fde9e8] hover:text-danger"><TrashIcon /></button>
                     </div>
                     <div className="mt-auto flex items-center justify-between gap-3 pt-3">
-                      <div role="group" aria-label={`${l.name}: тоо ширхэг`} className="flex items-center rounded-full border border-[#8d919c]">
+                      <div role="group" aria-label={`${l.name}: тоо ширхэг`} className="flex items-center rounded-full border border-field">
                         <button type="button" onClick={() => setQuantity(l.variantId, quantity - 1)} disabled={quantity <= 1} aria-label="Хасах" className="icon-btn hover:bg-mist disabled:text-fog"><MinusIcon className="size-4" /></button>
                         <output className="w-6 text-center font-semibold tabular-nums">{quantity}</output>
                         <button type="button" onClick={() => setQuantity(l.variantId, quantity + 1)} disabled={quantity >= MAX_QTY} aria-label="Нэмэх" className="icon-btn hover:bg-mist disabled:text-fog"><PlusIcon className="size-4" /></button>

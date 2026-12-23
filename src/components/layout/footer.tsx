@@ -11,7 +11,7 @@ const COLUMNS = [
 
 export function Footer() {
   return (
-    <footer className="on-dark relative mt-24 bg-ink text-white">
+    <footer className="on-dark relative mt-24 bg-night text-white">
       <DotField />
       <div className="wrap relative grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
         <div>

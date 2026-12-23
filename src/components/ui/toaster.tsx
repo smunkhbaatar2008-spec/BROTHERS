@@ -29,7 +29,7 @@ export function Toaster() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
-            className="on-dark pointer-events-auto flex min-h-12 max-w-md items-center gap-3 rounded-full bg-ink py-2 pl-4 pr-5 text-white shadow-xl"
+            className="on-dark pointer-events-auto flex min-h-12 max-w-md items-center gap-3 rounded-full bg-night py-2 pl-4 pr-5 text-white shadow-xl"
           >
             <span className={t.tone === "ok" ? "text-[#8fa0ff]" : "text-[#ff9c99]"}>{t.tone === "ok" ? <CheckIcon /> : <WarnIcon />}</span>
             <span>{t.text}</span>

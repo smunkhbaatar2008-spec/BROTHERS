@@ -86,7 +86,7 @@ export function SearchBox({ onDone, autoFocus, large }: { onDone?: () => void; a
       <button className={`btn-primary shrink-0 ${large ? "min-h-14" : ""}`}>Хайх</button>
 
       {shown && data && (
-        <div className={`absolute inset-x-0 top-full z-30 mt-2 rounded-xl border border-line bg-white p-2 text-left text-ink shadow-2xl ${large ? "lg:bottom-full lg:top-auto lg:mb-2 lg:mt-0" : ""}`}>
+        <div className={`absolute inset-x-0 top-full z-30 mt-2 rounded-xl border border-line bg-paper p-2 text-left text-ink shadow-2xl ${large ? "lg:bottom-full lg:top-auto lg:mb-2 lg:mt-0" : ""}`}>
           <p role="status" className="px-2 py-1.5 text-sm text-mute">
             {!data.total ? "Тохирох бараа олдсонгүй. Өөр үгээр бичээд үзээрэй." : data.understood ? <>«<b className="text-ink">{data.understood}</b>» гэж ойлголоо</> : `${data.total} бараа олдлоо`}
           </p>

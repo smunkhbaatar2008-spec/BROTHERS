@@ -31,7 +31,7 @@ export function WishButton({ productId, name, initial, className = "" }: { produ
     });
 
   return (
-    <motion.button type="button" onClick={toggle} disabled={pending} whileTap={{ scale: 0.8 }} aria-pressed={saved} aria-label={`${name}: хүслийн жагсаалтад хадгалах`} className={`icon-btn bg-white text-ink shadow-sm hover:bg-ink hover:text-white ${saved ? "!text-blue hover:!text-white" : ""} ${className}`}>
+    <motion.button type="button" onClick={toggle} disabled={pending} whileTap={{ scale: 0.8 }} aria-pressed={saved} aria-label={`${name}: хүслийн жагсаалтад хадгалах`} className={`icon-btn bg-paper text-ink shadow-sm hover:bg-ink hover:text-paper ${saved ? "!text-blue hover:!text-paper" : ""} ${className}`}>
       <HeartIcon filled={saved} />
     </motion.button>
   );
