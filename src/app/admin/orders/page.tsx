@@ -16,7 +16,7 @@ export default async function AdminOrders({ searchParams }: { searchParams: Prom
   const sp = await searchParams;
   const q = String(sp.q ?? "").trim().slice(0, 60);
   const status = ORDER_STATUSES.find((s) => s === sp.status);
-  const where: Prisma.OrderWhereInput = { ...(status ? { status } : {}), ...(q ? { OR: [{ number: { contains: q.toUpperCase() } }, { phone: { contains: q } }, { customerName: { contains: q } }] } : {}) };
+  const where: Prisma.OrderWhereInput = { ...(status ? { status } : {}), ...(q ? { OR: [{ number: { contains: q.toUpperCase() } }, { phone: { contains: q } }, { customerName: { contains: q, mode: "insensitive" } }] } : {}) };
   const [total, counts] = await Promise.all([db.order.count({ where }), db.order.groupBy({ by: ["status"], _count: true })]);
   const pages = Math.max(1, Math.ceil(total / SIZE));
   const page = Math.min(pages, Math.max(1, Number(sp.page) || 1));

@@ -78,7 +78,11 @@ export const contactSchema = z.object({
 
 // ── Админ ────────────────────────────────────────────────────
 const price = z.coerce.number("Тоо оруулна уу").int("Бүхэл тоо оруулна уу").min(0, "Сөрөг байж болохгүй").max(100_000_000, "Хэт их дүн");
-const imagePath = z.string().regex(/^\/(uploads|images)\/[\w./-]+$/, "Зургийн хаяг буруу").refine((s) => !s.includes(".."), "Зургийн хаяг буруу");
+// Локал зам (/uploads, /images) эсвэл Vercel Blob-ийн хаяг
+const imagePath = z
+  .string()
+  .regex(/^(\/(uploads|images)\/[\w./-]+|https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/products\/[\w.-]+)$/, "Зургийн хаяг буруу")
+  .refine((s) => !s.includes(".."), "Зургийн хаяг буруу");
 const slug = z.string().trim().toLowerCase().max(80).regex(/^([a-z0-9]+(-[a-z0-9]+)*)?$/, "Зөвхөн латин жижиг үсэг, тоо, зураас");
 
 export const categorySchema = z.object({

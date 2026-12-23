@@ -1,5 +1,4 @@
-// PostgreSQL руу шилжихдээ: provider-ийг "postgresql" болгож,
-// src/lib/db.ts доторх adapter-ийг солино. Дэлгэрэнгүйг README-ээс үзнэ үү.
+// PostgreSQL (Neon). Холболтын хаяг: .env-ийн DATABASE_URL (prisma.config.ts, src/lib/db.ts).
 // Төлөвүүдийг enum биш String-ээр хадгалж, зөвшөөрөгдөх утгыг src/lib/constants.ts + Zod-оор шалгадаг.
 
 generator client {
@@ -8,7 +7,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
 }
 
 model User {

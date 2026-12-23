@@ -1,6 +1,6 @@
 # BROTHERS онлайн дэлгүүр
 
-Эрэгтэй хувцас, пүүз, аксессуарын дэлгүүр. Next.js 16 (App Router), TypeScript, Tailwind CSS 4, React Three Fiber, Framer Motion, Prisma 7 + SQLite, Auth.js (`next-auth` 4), Zod.
+Эрэгтэй хувцас, пүүз, аксессуарын дэлгүүр. Next.js 16 (App Router), TypeScript, Tailwind CSS 4, React Three Fiber, Framer Motion, Prisma 7 + PostgreSQL (Neon), Vercel Blob, Auth.js (`next-auth` 4), Zod.
 
 ## 1. Суулгах
 
@@ -14,7 +14,9 @@ npm install
 
 | Хувьсагч | Тайлбар |
 | --- | --- |
-| `DATABASE_URL` | SQLite файлын зам. Жишээ: `file:./prisma/dev.db` |
+| `DATABASE_URL` | Neon PostgreSQL-ийн pooled хаяг (`-pooler` орсон). [neon.tech](https://neon.tech)-д үнэгүй project үүсгээд Connect цонхноос хуулна |
+| `DATABASE_URL_UNPOOLED` | Neon-ий шууд (pooler-гүй) хаяг. Migration үүгээр явна |
+| `BLOB_READ_WRITE_TOKEN` | Vercel Blob-ийн токен. Локал дээр хоосон байж болно: тэгвэл зураг `storage/uploads`-д хадгалагдана |
 | `NEXTAUTH_SECRET` | Санамсаргүй урт нууц. Үүсгэх: `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"` |
 | `NEXTAUTH_URL` | Сайтын хаяг. Локал дээр `http://localhost:3000` |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Анхны админ. Хоосон бол үүсгэхгүй |
@@ -91,37 +93,28 @@ Callback ирэхэд түүний агуулгад итгэхгүй, төлбө
 
 Фонт солих бол Ө, Ү, ₮ тэмдэгттэй эсэхийг заавал шалгаарай. Олон фонтод байдаггүй.
 
-## 6. Интернэтэд байршуулах
+## 6. Vercel дээр байршуулах
 
-SQLite болон оруулсан зураг (`storage/uploads`) дискэнд хадгалагддаг тул **байнгын дисктэй сервер (VPS)** хэрэгтэй.
+Өгөгдөл Neon PostgreSQL-д, оруулсан зураг Vercel Blob-д хадгалагдана.
 
-```bash
-npm ci
-npm run setup          # анх удаа. Дараагийн шинэчлэлтэд: npm run db:deploy
-npm run build
-npm install -g pm2
-pm2 start npm --name brothers -- start
-```
+1. Кодоо GitHub руу оруулаад [vercel.com](https://vercel.com)-д **Add New → Project**-оор импортлоно.
+2. Project → **Storage** → **Neon** (Postgres) холбоно. `DATABASE_URL`, `DATABASE_URL_UNPOOLED` өөрөө нэмэгдэнэ.
+3. Project → **Storage** → **Blob** store үүсгэнэ. `BLOB_READ_WRITE_TOKEN` өөрөө нэмэгдэнэ.
+4. Project → **Settings → Environment Variables**-д `NEXTAUTH_SECRET`, `NEXTAUTH_URL` (жишээ нь `https://brothers.vercel.app`), `QPAY_*`-ийг нэмнэ.
+5. Deploy хийнэ. `vercel-build` скрипт migration-ыг өөрөө ажиллуулна.
+6. Жишээ бараа ба админыг нэг удаа локал компьютероос оруулна: `.env`-д Neon-ий хаягуудыг бичээд `npm run setup`.
 
-1. Nginx эсвэл Caddy-г 3000 порт руу чиглүүлж, HTTPS тохируулна.
-2. Прокси нь `X-Forwarded-For` толгойг хэрэглэгчийн жинхэнэ IP-гаар **дарж бичдэг** байх ёстой (Nginx: `proxy_set_header X-Forwarded-For $remote_addr;`). Оролдлогын хязгаарлалт үүн дээр тулгуурладаг.
-3. Nginx-д `client_max_body_size 10m;` тавина (зураг оруулахад).
-4. `.env` дэх `NEXTAUTH_URL`-ийг жинхэнэ домэйн болгоно. Үүний дараа дахин build хийнэ.
-5. `prisma/dev.db` болон `storage/uploads`-ыг өдөр бүр нөөцөлнө.
+Анхаарах:
 
-Дууссан (хүлээлгэн өгсөн, цуцалсан) захиалга 3 сарын дараа өөрөө устна: сервер асахад болон 12 цаг тутам шалгана (`src/server/cleanup.ts`). Санхүүгийн тайланд хэрэгтэй бол устахаас нь өмнө нөөцөлж аваарай.
+- Vercel функц рүү ирэх хүсэлт 4.5 MB-аас ихгүй тул зураг 4 MB хүртэл байна.
+- Дууссан захиалга 3 сарын дараа устах цэвэрлэгээ (`src/server/cleanup.ts`) сервер асах бүрт ажиллана. Vercel дээр энэ нь функц шинээр асах үед болно.
+- Neon-ий **Backup / Restore** (point-in-time) ашиглан өгөгдлөө хамгаална.
 
-Vercel зэрэг serverless орчинд диск хадгалагдахгүй. Тэнд байршуулах бол PostgreSQL руу шилжиж, зургийг S3 төрлийн хадгалалт руу гаргах (`src/app/api/admin/upload` ба `src/server/uploads.ts`) шаардлагатай.
+VPS дээр байршуулж болно: `npm ci`, `npm run setup`, `npm run build`, `pm2 start npm --name brothers -- start`. Прокси нь `X-Forwarded-For`-ийг хэрэглэгчийн жинхэнэ IP-гаар дарж бичдэг байх ёстой (Nginx: `proxy_set_header X-Forwarded-For $remote_addr;`), `client_max_body_size 10m;` тавина. `BLOB_READ_WRITE_TOKEN` хоосон бол зураг `storage/uploads`-д хадгалагдах тул түүнийг нөөцөлнө.
 
-## 7. PostgreSQL руу шилжих
+## 7. Өгөгдлийн сан
 
-1. `npm i @prisma/adapter-pg pg`
-2. `prisma/schema.prisma`: `provider = "postgresql"`
-3. `src/lib/db.ts`: файл доторх тайлбарын дагуу `createAdapter`-ийг солино.
-4. `.env`: `DATABASE_URL="postgresql://..."`
-5. `prisma/migrations` хавтсыг устгаад `npm run db:migrate -- --name init` ажиллуулна.
-
-Схемд SQLite-д хамаарах зүйл ашиглаагүй тул бусад код өөрчлөгдөхгүй. Хуучин өгөгдлийг тусад нь зөөнө.
+Prisma + PostgreSQL. Холболт: `src/lib/db.ts` (апп, pooled хаяг), `prisma.config.ts` (migration, шууд хаяг). Схем өөрчилсний дараа `npm run db:migrate -- --name tailbar` ажиллуулна.
 
 ## 8. Бүтэц
 

@@ -84,7 +84,7 @@ export function ProductForm({ product, categories }: { product: ProductFormData;
         <section className="panel" aria-labelledby="imgs">
           <div className="flex flex-wrap items-center justify-between gap-3"><h2 id="imgs" className="text-lg font-bold">Зураг</h2><button type="button" onClick={() => fileInput.current?.click()} disabled={uploading > 0} className="btn-outline btn-sm">{uploading ? `Оруулж байна (${uploading})…` : "Зураг оруулах"}</button></div>
           <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={(e) => onFiles(e.target.files)} className="sr-only" tabIndex={-1} aria-label="Зургийн файл сонгох" />
-          <p className="mt-1 text-sm text-mute">JPG, PNG, WebP, 8 MB хүртэл. Өнгө бүрийн эхний зураг үндсэн, хоёр дахь нь hover үед гарна.</p>
+          <p className="mt-1 text-sm text-mute">JPG, PNG, WebP, 4 MB хүртэл. Өнгө бүрийн эхний зураг үндсэн, хоёр дахь нь hover үед гарна.</p>
           <Note error={Object.entries(errors).find(([k]) => k.startsWith("images"))?.[1]} />
           {images.length > 0 && (
             <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">

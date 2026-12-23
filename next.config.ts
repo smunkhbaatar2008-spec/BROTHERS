@@ -10,10 +10,12 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Серверт зөвхөн ажиллах native сангууд
-  serverExternalPackages: ["better-sqlite3", "@prisma/adapter-better-sqlite3", "sharp"],
+  serverExternalPackages: ["sharp"],
   images: {
     formats: ["image/avif", "image/webp"],
     localPatterns: [{ pathname: "/images/**" }, { pathname: "/uploads/**" }],
+    // Vercel Blob-д оруулсан зураг
+    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com", pathname: "/products/**" }],
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
